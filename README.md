@@ -29,6 +29,7 @@ flowchart LR
         B --> C[3 Treasure Hunt]
         C --> D[4 Python]
         D --> E[5 Sense HAT Lab]
+        E --> SQ[Sense HAT quiz]
     end
     subgraph P2[Part 2: Physical Computing]
         F[Physical Computing Hub] --> G[Team guides 1 to 3]
@@ -40,12 +41,12 @@ flowchart LR
         J[Arcade]
         K[Enhanced arcade]
     end
-    E --> F
+    SQ --> F
     E -.optional.-> X
     G -.optional.-> X
 ```
 
-Part 1 is taken in order. Part 2 follows it and moves from the Sense HAT to physical computing with external components. The Python examples are optional extension activities for students who want to go further with the Sense HAT; nothing in Parts 1 or 2 depends on them.
+Part 1 is taken in order and ends with the Sense HAT quiz, which is linked from the end of lesson 5 (the quiz file itself lives in the Part 2 `02_Student_Assessment/` folder). Part 2 follows it and moves from the Sense HAT to physical computing with external components. The Python examples are optional extension activities for students who want to go further with the Sense HAT; nothing in Parts 1 or 2 depends on them.
 
 ## Repository layout
 
