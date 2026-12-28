@@ -509,14 +509,31 @@ else:
           </button>
           <div id="step10" class="step-body">
             <div class="success"><strong>Check for success:</strong> The best time should update if a new score is lower.</div>
-            <pre><code>best_time = None
+            <pre><code>from pitop import LED, Button
+from time import sleep, time
+import random
 
-reaction = 0.42
+led = LED(&quot;D2&quot;)
+button = Button(&quot;D5&quot;)
 
-if best_time is None or reaction &lt; best_time:
-    best_time = reaction
+best_time = None
 
-print(&quot;Best time:&quot;, best_time)</code></pre>
+while True:
+    print(&quot;Get ready...&quot;)
+    sleep(random.uniform(2, 5))
+
+    led.on()
+    start = time()
+    button.wait_for_press()
+    reaction = time() - start
+    led.off()
+
+    print(&quot;Reaction time:&quot;, reaction)
+
+    if best_time is None or reaction &lt; best_time:
+        best_time = reaction
+
+    print(&quot;Best time:&quot;, best_time)</code></pre>
           </div>
         </article>
         

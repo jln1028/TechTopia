@@ -428,12 +428,18 @@ print(light.reading)</code></pre>
           </button>
           <div id="step7" class="step-body">
             <div class="success"><strong>Check for success:</strong> The program should set a longer crossing time when it is dark.</div>
-            <pre><code>light_level = light.reading
+            <pre><code>from pitop import LightSensor
+
+light = LightSensor(&quot;A1&quot;)
+
+light_level = light.reading
 
 if light_level &lt; 400:
     crossing_time = 5
 else:
-    crossing_time = 3</code></pre>
+    crossing_time = 3
+
+print(&quot;Crossing time:&quot;, crossing_time)</code></pre>
           </div>
         </article>
         
@@ -468,7 +474,13 @@ print(sound.reading)</code></pre>
           </button>
           <div id="step9" class="step-body">
             <div class="success"><strong>Check for success:</strong> The sequence should delay when sound is above the threshold.</div>
-            <pre><code>sound_level = sound.reading
+            <pre><code>from pitop import SoundSensor
+from time import sleep
+
+sound = SoundSensor(&quot;A2&quot;)
+
+sound_level = sound.reading
+print(&quot;Sound:&quot;, sound_level)
 
 if sound_level &gt; 450:
     print(&quot;Heavy traffic noise detected&quot;)
@@ -488,16 +500,69 @@ if sound_level &gt; 450:
           </button>
           <div id="step10" class="step-body">
             <div class="success"><strong>Check for success:</strong> The final program should use both sensors to modify the crossing behavior.</div>
-            <pre><code>light_level = light.reading
-sound_level = sound.reading
+            <pre><code>from pitop import LED, Button, Buzzer, LightSensor, SoundSensor
+from time import sleep
 
-if light_level &lt; 400:
-    crossing_time = 5
-else:
-    crossing_time = 3
+red = LED(&quot;D1&quot;)
+yellow = LED(&quot;D2&quot;)
+green = LED(&quot;D3&quot;)
+button = Button(&quot;D5&quot;)
+buzzer = Buzzer(&quot;D0&quot;)
+light = LightSensor(&quot;A1&quot;)
+sound = SoundSensor(&quot;A2&quot;)
 
-if sound_level &gt; 450:
-    sleep(2)</code></pre>
+LIGHT_THRESHOLD = 400
+SOUND_THRESHOLD = 450
+
+def set_lights(r, y, g):
+    if r:
+        red.on()
+    else:
+        red.off()
+
+    if y:
+        yellow.on()
+    else:
+        yellow.off()
+
+    if g:
+        green.on()
+    else:
+        green.off()
+
+set_lights(False, False, True)
+
+while True:
+    if button.is_pressed:
+        print(&quot;Crossing requested&quot;)
+
+        light_level = light.reading
+        sound_level = sound.reading
+
+        if light_level &lt; LIGHT_THRESHOLD:
+            crossing_time = 5
+        else:
+            crossing_time = 3
+
+        if sound_level &gt; SOUND_THRESHOLD:
+            print(&quot;Heavy noise detected: delaying crossing&quot;)
+            sleep(2)
+
+        set_lights(False, True, False)
+        sleep(1)
+
+        set_lights(True, False, False)
+
+        for _ in range(crossing_time * 2):
+            buzzer.on()
+            sleep(0.1)
+            buzzer.off()
+            sleep(0.4)
+
+        set_lights(False, False, True)
+        sleep(0.5)
+
+    sleep(0.1)</code></pre>
           </div>
         </article>
         

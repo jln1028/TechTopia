@@ -481,30 +481,39 @@ armed = False
 LIGHT_THRESHOLD = 400
 SOUND_THRESHOLD = 450
 
+print(&quot;Smart Security System Ready&quot;)
+print(&quot;Press the button to arm or disarm&quot;)
+
 while True:
-    button.wait_for_press()
-    armed = not armed
+    if button.is_pressed:
+        armed = not armed
+
+        if armed:
+            led.on()
+            print(&quot;System ARMED&quot;)
+        else:
+            led.off()
+            print(&quot;System DISARMED&quot;)
+
+        sleep(0.4)
 
     if armed:
-        led.on()
-    else:
-        led.off()
-
-    while armed:
         light_level = light.reading
         sound_level = sound.reading
 
         print(&quot;Light:&quot;, light_level, &quot;Sound:&quot;, sound_level)
 
         if light_level &lt; LIGHT_THRESHOLD or sound_level &gt; SOUND_THRESHOLD:
-            print(&quot;ALARM!&quot;)
-            buzzer.beep(on_time=0.1, off_time=0.1, n=5)
+            print(&quot;ALARM TRIGGERED&quot;)
+            for _ in range(3):
+                led.on()
+                buzzer.on()
+                sleep(0.15)
+                led.off()
+                buzzer.off()
+                sleep(0.15)
 
-        if button.is_pressed:
-            armed = False
-            led.off()
-
-        sleep(0.2)</code></pre>
+    sleep(0.1)</code></pre>
           </div>
         </article>
         
