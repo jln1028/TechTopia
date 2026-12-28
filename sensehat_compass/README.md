@@ -18,7 +18,7 @@ Three joystick-controlled modes: directional arrow, cardinal text, and three-dig
 
 ## Red / Green tests
 
-The initial RED run failed because `compass_core` had not been implemented (`red_results.txt`). After implementation the GREEN run passed (`green_results.txt`). Tests cover direction boundaries, arrow positions, pixel validity, heading wraparound and joystick mode cycling. The code has been run on pi-top hardware by the maintainer; still verify sensor and joystick operation on your own device.
+The initial RED run failed because `compass_core` had not been implemented. After implementation the GREEN run passed. Both results are shown in the [worked test-first example](../docs/tdd-example.md). Tests cover direction boundaries, arrow positions, pixel validity, heading wraparound and joystick mode cycling. The code has been run on pi-top hardware by the maintainer; still verify sensor and joystick operation on your own device.
 
 ## Notes
 
