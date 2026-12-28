@@ -122,14 +122,23 @@ Running `unittest discover` from the repository root finds no tests.
 
 ### Run the programs (Raspberry Pi with Sense HAT)
 
-| Project | Command |
-|---|---|
-| Compass | `python3 compass_app.py` |
-| Maze | `python3 marble_maze.py` |
-| Arcade | `python3 arcade.py` |
-| Arcade 2 | `python3 run_on_pi.py` |
+Run each program from inside its own project folder, because modules import each other by bare name. The programs need the `sense_hat` package and a Sense HAT, so they will not start on a laptop (you get `ModuleNotFoundError: No module named 'sense_hat'`). Only the tests run on any computer.
+
+| Project | Folder | Command |
+|---|---|---|
+| Compass | `sensehat_compass` | `python3 compass_app.py` |
+| Maze | `sensehat_maze_joystick` | `python3 marble_maze.py` |
+| Arcade | `sense_hat_arcade` | `python3 arcade.py` |
+| Arcade 2 | `sense_hat_arcade 2` (quote the name: `cd "sense_hat_arcade 2"`) | `python3 run_on_pi.py` |
+
+`sense_hat_arcade` and `sense_hat_arcade 2` are separate programs that each have an `arcade.py`, so check which folder you are in.
 
 Press Ctrl+C to quit. Controls are described in each project's README.
+
+#### Troubleshooting on a pi-top[4]
+
+- `ModuleNotFoundError: No module named 'sense_hat'`: install the package with `sudo apt install sense-hat python3-sense-hat`. Run with the system `python3`, or a virtual environment created with `--system-site-packages`.
+- `OSError: Cannot detect RPi-Sense FB device`: the Sense HAT is not being detected. Attach it with the pi-top shut down. After a reboot the I2C bus can fail with a Sense HAT attached, so do a full power cycle (shut down, then use the power switch) instead of rebooting. See the [pi-top[4] hardware limitations](https://knowledgebase.pi-top.com/knowledge/pi-top4-hardware-limitations) page. If the HAT is still not detected, check that I2C is enabled in `raspi-config`.
 
 ### Design: hardware-free core, thin hardware shell
 

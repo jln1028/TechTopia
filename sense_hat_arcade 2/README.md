@@ -12,7 +12,7 @@ Six Python games for a physical Raspberry Pi Sense HAT: Marble Maze, Tetris Surv
 
 ## Install and run
 
-On Raspberry Pi OS with a Sense HAT installed, make sure the Sense HAT Python package is available (on many systems: `sudo apt install sense-hat`). Extract the ZIP and open a terminal in `sense_hat_arcade`:
+On Raspberry Pi OS with a Sense HAT installed, make sure the Sense HAT Python package is available (on many systems: `sudo apt install sense-hat`). Extract the ZIP and open a terminal in the `sense_hat_arcade 2` folder (the name contains a space, so quote it: `cd "sense_hat_arcade 2"`). This is a separate program from the `sense_hat_arcade` folder, which also contains an `arcade.py`. Here, run `run_on_pi.py`:
 
 ```bash
 python3 -m unittest discover -v
