@@ -805,7 +805,7 @@ from pitop import SoundSensor, Buzzer
 sound = SoundSensor("A2")
 buzzer = Buzzer("D0")
 
-THRESHOLD = 600
+THRESHOLD = 450
 
 while True:
     level = sound.reading
@@ -840,7 +840,7 @@ light = LightSensor("A1")
 sound = SoundSensor("A2")
 
 LIGHT_THRESHOLD = 400
-SOUND_THRESHOLD = 600
+SOUND_THRESHOLD = 450
 
 while True:
     light_level = light.reading
@@ -912,7 +912,7 @@ from pitop import LED, SoundSensor
 led = LED("D2")
 sound = SoundSensor("A2")
 
-THRESHOLD = 650
+THRESHOLD = 450
 cooldown = 0
 
 while True:

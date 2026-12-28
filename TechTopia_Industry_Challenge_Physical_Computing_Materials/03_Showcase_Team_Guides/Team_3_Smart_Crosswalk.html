@@ -470,7 +470,7 @@ print(sound.reading)</code></pre>
             <div class="success"><strong>Check for success:</strong> The sequence should delay when sound is above the threshold.</div>
             <pre><code>sound_level = sound.reading
 
-if sound_level &gt; 650:
+if sound_level &gt; 450:
     print(&quot;Heavy traffic noise detected&quot;)
     sleep(2)</code></pre>
           </div>
@@ -496,7 +496,7 @@ if light_level &lt; 400:
 else:
     crossing_time = 3
 
-if sound_level &gt; 650:
+if sound_level &gt; 450:
     sleep(2)</code></pre>
           </div>
         </article>
@@ -518,7 +518,7 @@ light = LightSensor(&quot;A1&quot;)
 sound = SoundSensor(&quot;A2&quot;)
 
 LIGHT_THRESHOLD = 400
-SOUND_THRESHOLD = 650
+SOUND_THRESHOLD = 450
 
 def set_lights(r, y, g):
     if r:
