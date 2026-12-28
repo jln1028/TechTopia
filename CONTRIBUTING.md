@@ -69,6 +69,7 @@ python3 -m unittest -v test_compass.CompassTests.test_cardinal_boundaries
 - Keep numbering for the intro lessons (`1-`, `2-`, ...) so the learning path stays obvious.
 - State which SDK a page uses: `pitop` (Foundation/Expansion Plate components) or `sense_hat`.
 - Do not claim a code sample is hardware-verified unless you ran it on the device.
+- After changing any lesson or guide, rebuild the Chromebook ZIP with `python3 build_dist.py`. It writes `dist/TechTopia_Student_Materials.zip` from the two HTML folders. The ZIP is generated and not tracked in git, so rebuild it each time you hand out new materials.
 
 ## 7. Before you commit
 
