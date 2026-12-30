@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT))
 
 import html_snippets_js  # noqa: E402
 import html_snippets_pre  # noqa: E402
+import snippet_runner  # noqa: E402
 
 SNIPPET_EXTRACTORS = (html_snippets_pre, html_snippets_js)
 
@@ -49,10 +50,26 @@ def check_html_snippets():
     return bad
 
 
+def run_html_snippets():
+    """Execute every snippet against the fake pitop and sense_hat modules.
+
+    Returns the number of snippets that raised an error.
+    """
+    print('\n=== HTML snippets (run against fakes) ===', flush=True)
+    run, skipped, problems = snippet_runner.run_all(SNIPPET_EXTRACTORS)
+    for problem in problems:
+        print(f'FAIL  {problem}')
+    print(f'{run} snippets run, {skipped} fragments skipped, '
+          f'{len(problems)} problem(s)')
+    return len(problems)
+
+
 def main():
     failures = []
     if check_html_snippets():
         failures.append('html snippets')
+    if run_html_snippets():
+        failures.append('html snippets run')
     dirs = project_dirs()
     if not dirs:
         print('No test folders found.')
@@ -64,8 +81,9 @@ def main():
         if result.returncode != 0:
             failures.append(directory.name)
     print('\n=== Summary ===')
-    status = 'FAIL' if 'html snippets' in failures else 'ok'
-    print(f'{status:4}  html snippets')
+    for name in ('html snippets', 'html snippets run'):
+        status = 'FAIL' if name in failures else 'ok'
+        print(f'{status:4}  {name}')
     for directory in dirs:
         status = 'FAIL' if directory.name in failures else 'ok'
         print(f'{status:4}  {directory.name}')
