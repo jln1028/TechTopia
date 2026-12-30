@@ -1,0 +1,59 @@
+/* TechTopia progress UI (WP 2.3). Loaded with <link href="assets/progress.css">.
+   Uses the page's own colour variables, with fallbacks, so each lesson keeps its palette. */
+
+.tt-chip{
+  display:flex; align-items:center; flex-wrap:wrap; gap:8px;
+  padding:8px clamp(16px,3vw,40px); border-bottom:1px solid var(--border-soft, #1d2941);
+  font-family:var(--mono, monospace); font-size:.76rem; color:var(--muted, #93a6c2);
+}
+.tt-chip strong{color:var(--text, #eef3fa);}
+.tt-note{color:var(--green, #4caf50); min-height:1em;}
+.tt-warn{color:var(--danger, #ff6b6b);}
+
+.tt-btn{
+  font-family:var(--sans, sans-serif); font-weight:600; font-size:.85rem; cursor:pointer;
+  background:transparent; color:var(--muted, #93a6c2); border:1px solid var(--border, #28374e);
+  border-radius:7px; padding:8px 14px;
+}
+.tt-btn:hover{color:var(--text, #eef3fa); border-color:var(--muted-dim, #5c6f8a);}
+.tt-btn.primary{background:var(--yellow, #ffd43b); color:#241c02; border-color:var(--yellow, #ffd43b);}
+.tt-btn.primary:hover{filter:brightness(1.06);}
+.tt-btn.small{font-size:.74rem; padding:4px 10px; font-weight:500;}
+.tt-btn:focus-visible, .tt-chip button:focus-visible, #tt-step-done:focus-visible{
+  outline:3px solid var(--blue, #5b9bd9); outline-offset:2px;
+}
+
+.tt-backdrop{
+  position:fixed; inset:0; z-index:100; background:#05070de6;
+  display:flex; align-items:center; justify-content:center; padding:16px;
+}
+.tt-modal{
+  width:min(480px,100%); max-height:90vh; overflow:auto;
+  background:var(--panel, #131b2a); border:1px solid var(--border, #28374e); border-radius:14px;
+  padding:22px 24px; color:var(--text, #eef3fa); font-family:var(--sans, sans-serif);
+}
+.tt-title{font-family:var(--display, var(--sans, sans-serif)); font-size:1.15rem; margin:0 0 10px;}
+.tt-body{color:var(--muted, #93a6c2); font-size:.92rem; line-height:1.6;}
+.tt-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;}
+.tt-label{display:block; margin:12px 0 4px; font-size:.82rem; color:var(--text, #eef3fa);}
+.tt-paste{
+  width:100%; background:#090e17; color:#e4ecf7; border:1px solid var(--border, #28374e);
+  border-radius:7px; padding:8px 10px; font-family:var(--mono, monospace); font-size:.78rem;
+}
+.tt-error{color:var(--danger, #ff6b6b); margin:8px 0 0; min-height:1.2em; font-size:.85rem;}
+
+#stepCard h3{font-family:var(--display, var(--sans, sans-serif)); font-size:.95rem; margin:0 0 8px; color:var(--yellow, #ffd43b);}
+#stepCard p{color:var(--muted, #93a6c2); font-size:.88rem; line-height:1.6; margin:0 0 10px;}
+#stepCard code{
+  background:#0a0f18; border:1px solid var(--border-soft, #1d2941); border-radius:4px; padding:1px 6px;
+  font-family:var(--mono, monospace); font-size:.84em; color:var(--yellow, #ffd43b);
+}
+.tt-check{display:flex; align-items:center; flex-wrap:wrap; gap:10px; font-size:.9rem; color:var(--text, #eef3fa);}
+.tt-check input{width:20px; height:20px; accent-color:var(--yellow, #ffd43b);}
+
+.navbtn.done .n{color:var(--green, #4caf50);}
+.navbtn.done .n::after{content:' \2713';}
+
+@media (prefers-reduced-motion: reduce){
+  .tt-btn, .tt-modal{transition:none; animation:none;}
+}

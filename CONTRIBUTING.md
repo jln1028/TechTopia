@@ -71,6 +71,16 @@ python3 -m unittest -v test_compass.CompassTests.test_cardinal_boundaries
 - Do not claim a code sample is hardware-verified unless you ran it on the device.
 - After changing any lesson or guide, rebuild the Chromebook ZIP with `python3 build_dist.py`. It writes `dist/TechTopia_Student_Materials.zip` from the two HTML folders. The ZIP is generated and not tracked in git, so rebuild it each time you hand out new materials.
 
+### Progress and Mu file names (lessons)
+
+- Shared lesson code lives in `TechTopia_Industry_Challenge_Intro_Lessons_SenseHat/assets/`. Pages load it with plain `<script src>` and `<link>`; do not use `fetch()` or ES modules, because they fail from `file://`.
+- `assets/progress.js` saves **progress only** (step ticks, reflections, checklists) in the browser's `localStorage`, under the group's name (`team1` to `team4`). Student code stays in Mu files on the pi-top and is never stored by the page. Keys look like `techtopia:v1:<group>:<name>`.
+- Each group keeps its work in `~/TechTopia/<team>/` (for example `~/TechTopia/team2/`).
+- Name each version of a program `<project>_v<NN>.py` with two digits, for example `station_monitor_v04.py`.
+- At the end of every step: **Save as** the next version (`_v05`) and keep the old one. Never save over a version that worked. Next session, open the latest version first.
+- To give a lesson step a Mu file, add `mufile:'station_monitor_v02.py'` to that entry in the page's `LESSONS` array. The page then shows which file to open and which to save.
+- Every page the pi-tops read shows a version number in its footer (see `PAGE_VERSION`). Change it when you change the page.
+
 ## 7. Before you commit
 
 - [ ] `python3 run_tests.py` passes (CI runs the same script).
