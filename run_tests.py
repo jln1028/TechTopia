@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT))
 import html_snippets_js  # noqa: E402
 import html_snippets_pre  # noqa: E402
 import snippet_runner  # noqa: E402
+import undefined_names  # noqa: E402
 
 SNIPPET_EXTRACTORS = (html_snippets_pre, html_snippets_js)
 
@@ -64,12 +65,28 @@ def run_html_snippets():
     return len(problems)
 
 
+def check_undefined_names():
+    """Report names a snippet uses but never defines (WP 1.3).
+
+    Returns the number of problems.
+    """
+    print('\n=== HTML snippets (undefined names) ===', flush=True)
+    count, problems = undefined_names.check_all(
+        SNIPPET_EXTRACTORS, snippet_runner.FRAGMENT_PAGES)
+    for problem in problems:
+        print(f'FAIL  {problem}')
+    print(f'{count} snippets checked, {len(problems)} problem(s)')
+    return len(problems)
+
+
 def main():
     failures = []
     if check_html_snippets():
         failures.append('html snippets')
     if run_html_snippets():
         failures.append('html snippets run')
+    if check_undefined_names():
+        failures.append('html undefined names')
     dirs = project_dirs()
     if not dirs:
         print('No test folders found.')
@@ -81,7 +98,7 @@ def main():
         if result.returncode != 0:
             failures.append(directory.name)
     print('\n=== Summary ===')
-    for name in ('html snippets', 'html snippets run'):
+    for name in ('html snippets', 'html snippets run', 'html undefined names'):
         status = 'FAIL' if name in failures else 'ok'
         print(f'{status:4}  {name}')
     for directory in dirs:
