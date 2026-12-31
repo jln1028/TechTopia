@@ -127,6 +127,7 @@
   footer{text-align:center; color:var(--muted-dim); font-size:.74rem; padding:10px 20px 30px; font-family:var(--mono);}
 </style>
 <link rel="stylesheet" href="assets/progress.css">
+<link rel="stylesheet" href="assets/step-components.css">
 </head>
 <body>
 
@@ -182,6 +183,8 @@
       <pre id="consoleOutput"><span class="sys">Console output (and input prompts) will appear here.</span></pre>
     </div>
 
+    <div class="card" id="stepWorkbench"></div>
+
     <div class="card" id="ideasBox">
       <h3>&#9733; Try it yourself</h3>
       <ul id="ideasList"></ul>
@@ -211,6 +214,9 @@
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
 <script src="assets/progress.js"></script>
+<script src="assets/error-helper.js"></script>
+<script src="assets/step-checks.js"></script>
+<script src="assets/step-components.js"></script>
 <script src="assets/lesson-engine.js"></script>
 <script>
 /* ======================================================================
@@ -641,6 +647,59 @@ turtle.right(90)` },
     'In the square example, change <code>side_length</code> to a much bigger or smaller number and re-run.',
     'What happens if you write <code>3name = "test"</code>? Try it and read the error carefully.',
   ],
+  // WP 2.2 pilot: the step workbench (assets/step-components.js). `examples` above is unchanged.
+  step:{
+    version:'v0.2',
+    goal:'Give your Station Monitor four variables: its name, how many crew it has, the temperature, and whether it is online.',
+    contains:[
+      'the banner line from step 1: <code>print("STATION MONITOR v0.1")</code>',
+      '<code>station_name</code>: text, in quotes',
+      '<code>crew</code>: a whole number',
+      '<code>temperature</code>: a number with a decimal point',
+      '<code>is_online</code>: <code>True</code> or <code>False</code>',
+      'four <code>print()</code> lines that show them',
+    ],
+    predict:{
+      example:'Checking types',
+      question:'Look at the code. What will <code>print(type(age))</code> show?',
+      options:["<class 'int'>", "<class 'str'>", "<class 'float'>"],
+      answer:0,
+      why:'<code>age = 15</code> is a whole number with no quotes, so its type is <code>int</code>.',
+    },
+    blanks:{
+      starter:
+`# station_monitor_v02.py
+# Step 2: variables. Fill in each ___ blank, then run the file in Mu.
+
+print("STATION MONITOR v0.1")
+
+station_name = ___    # text in quotes, for example "Alpha"
+crew = ___            # a whole number, for example 4
+temperature = ___     # a number with a decimal point, for example 21.5
+is_online = ___       # True or False (capital letter, no quotes)
+
+print(station_name)
+print(crew)
+print(temperature)
+print(is_online)
+`,
+    },
+    check:'variables',
+    hints:[
+      'Look at the comment at the end of each blank line. It says what kind of value goes there.',
+      'Text needs quotes, like <code>"Alpha"</code>. A whole number has no quotes and no dot. A decimal number has a dot. <code>True</code> and <code>False</code> start with a capital letter and have no quotes.',
+      'It should look like this: <code>station_name = "Alpha"</code>, <code>crew = 4</code>, <code>temperature = 21.5</code>, <code>is_online = True</code>. Use your own name and numbers.',
+    ],
+    mistakes:[
+      'Leaving a <code>___</code> in the file. Python cannot run it.',
+      'Writing <code>crew = "4"</code>. The quotes make it text, not a number.',
+      'Writing <code>temperature = 21</code>. Add a decimal point (<code>21.0</code>) to make it a float.',
+      'Writing <code>true</code> or <code>"True"</code>. Use <code>True</code> with a capital T and no quotes.',
+      'Saving over <code>station_monitor_v01.py</code>. Use Save As and keep the old file.',
+    ],
+    reflect:{ prompt:'I used a ___ because ___', placeholder:'I used a float for temperature because ...' },
+  },
+
 },
 {
   id:'numbers', title:'Numbers & strings',
@@ -1041,7 +1100,7 @@ print(f"On a {adjective} morning, my {noun} started {verb} all the way to {place
 /* ======================================================================
    4. Boot: the shared lesson engine (assets/lesson-engine.js) does the rest
    ====================================================================== */
-const PAGE_VERSION = 'v2.0-dev';
+const PAGE_VERSION = 'v2.1-dev';
 document.getElementById('pageVersion').textContent = 'Lesson 4 page ' + PAGE_VERSION;
 TechTopiaLesson.start({
   lessons: LESSONS,

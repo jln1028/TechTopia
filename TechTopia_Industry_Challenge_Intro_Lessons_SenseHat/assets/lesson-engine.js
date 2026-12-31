@@ -147,6 +147,33 @@
     }
 
     renderStepCard();
+    renderWorkbench();
+  }
+
+  // The step workbench (predict, blanks, check, hints, reflect). Optional: needs
+  // assets/step-components.js, a #stepWorkbench element and a `step` on the lesson entry.
+  function renderWorkbench() {
+    const host = byId('stepWorkbench');
+    if (!host) return;
+    const lesson = cfg.lessons[activeLessonIndex];
+    if (!root.TechTopiaSteps) { host.style.display = 'none'; return; }
+    const prog = progress();
+    root.TechTopiaSteps.render(host, lesson, {
+      getPyodide: () => pyodide,
+      selectExample: selectExampleByName,
+      store: prog ? prog.store : null,
+      lessonKey: cfg.progress ? cfg.progress.lesson : null,
+      getGroup: () => (prog ? prog.store.getGroup() : null)
+    });
+  }
+
+  function selectExampleByName(name) {
+    const lesson = cfg.lessons[activeLessonIndex];
+    const i = lesson.examples.findIndex((ex) => ex.name === name);
+    if (i < 0) return;
+    activeExampleIndex = i;
+    byId('exampleSelect').value = i;
+    loadExampleIntoEditor();
   }
 
   // The "Finish this step" card. Only when progress.js is loaded and the page has #stepCard.
@@ -246,6 +273,9 @@
       } else {
         setStatus('error', 'err');
         logToConsole(msg, 'err');
+        // Optional plain-language help (assets/error-helper.js).
+        const help = root.TechTopiaErrors ? root.TechTopiaErrors.describe(msg) : '';
+        if (help) logToConsole(help, 'errHelp');
       }
     } finally {
       running = false;
@@ -296,7 +326,7 @@
         steps: cfg.lessons.filter((l) => l.examples && l.examples.length).map((l) => l.id),
         version: cfg.progress.version,
         chip: byId(cfg.progress.chipId),
-        onChange: () => { renderNav(); renderStepCard(); },
+        onChange: () => { renderNav(); renderStepCard(); renderWorkbench(); },
         onStepChange: renderNav
       });
     }

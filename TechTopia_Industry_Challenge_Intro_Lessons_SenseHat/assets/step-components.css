@@ -1,0 +1,70 @@
+/* TechTopia step workbench (WP 2.2). Loaded with <link href="assets/step-components.css">.
+   Uses the page's own colour variables, with fallbacks, so each lesson keeps its palette. */
+
+#stepWorkbench > h3{font-family:var(--display, var(--sans, sans-serif)); font-size:1rem; margin:0 0 12px; color:var(--yellow, #ffd43b);}
+.tt-block{
+  border:1px solid var(--border-soft, #1d2941); border-radius:10px; padding:14px 16px; margin:0 0 12px;
+  background:#0c1320;
+}
+.tt-block > h4, .tt-block > summary{
+  font-family:var(--display, var(--sans, sans-serif)); font-size:.92rem; margin:0 0 8px; color:var(--text, #eef3fa);
+}
+.tt-block > summary{cursor:pointer; margin:0;}
+.tt-block[open] > summary{margin-bottom:8px;}
+.tt-block p, .tt-block li, .tt-fallback p{color:var(--muted, #93a6c2); font-size:.88rem; line-height:1.6; margin:0 0 8px;}
+.tt-block strong{color:var(--text, #eef3fa);}
+.tt-block code, .tt-fallback code{
+  background:#0a0f18; border:1px solid var(--border-soft, #1d2941); border-radius:4px; padding:1px 6px;
+  font-family:var(--mono, monospace); font-size:.84em; color:var(--yellow, #ffd43b);
+}
+.tt-list{margin:0 0 4px; padding-left:20px;}
+.tt-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+
+.tt-options{border:0; margin:0 0 8px; padding:0;}
+.tt-option{display:flex; align-items:center; gap:10px; margin:0 0 6px;}
+.tt-option input{width:20px; height:20px; accent-color:var(--yellow, #ffd43b); flex:none;}
+.tt-option label{cursor:pointer; color:var(--text, #eef3fa);}
+
+.tt-actions-row{display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:8px 0 0;}
+.tt-msg{color:var(--text, #eef3fa);}
+
+.tt-starter{
+  margin:0 0 4px; padding:10px 12px; background:#090e17; border:1px solid var(--border, #28374e);
+  border-radius:7px; overflow:auto; max-height:260px;
+}
+.tt-starter code{background:none; border:0; padding:0; color:#e4ecf7; font-size:.8rem; white-space:pre;}
+.tt-codebox{min-height:9em; resize:vertical; tab-size:4;}
+
+.tt-results{margin-top:10px;}
+.tt-summary{font-weight:600; margin:0 0 6px;}
+.tt-checks{list-style:none; margin:0; padding:0;}
+.tt-checks li{padding:6px 0; border-top:1px solid var(--border-soft, #1d2941);}
+.tt-mark{
+  display:inline-block; min-width:2.6em; text-align:center; font-family:var(--mono, monospace);
+  font-size:.72rem; font-weight:700; border-radius:4px; padding:1px 6px; color:#08110a;
+}
+li.tt-pass .tt-mark, p.tt-pass{background:var(--green, #4caf50);}
+li.tt-fail .tt-mark{background:var(--yellow, #ffd43b);}
+p.tt-summary.tt-pass{background:none; color:var(--green, #4caf50);}
+p.tt-summary.tt-fail{color:var(--yellow, #ffd43b);}
+.tt-detail{display:block; margin:4px 0 0;}
+.tt-explain{
+  margin:6px 0 0; padding:8px 10px; white-space:pre-wrap; font-family:var(--sans, sans-serif);
+  font-size:.84rem; line-height:1.55; color:var(--text, #eef3fa); background:#0a0f18;
+  border-left:3px solid var(--blue, #5b9bd9); border-radius:4px;
+}
+.tt-fallback{margin-top:10px; font-size:.88rem; color:var(--muted, #93a6c2);}
+.tt-fallback summary{cursor:pointer;}
+
+.tt-hints{margin:0 0 4px; padding-left:20px;}
+
+/* Plain-language error help, shown in the console after a failed Run. */
+.errHelp{
+  display:block; margin:6px 0; padding:8px 10px; color:var(--text, #eef3fa);
+  border-left:3px solid var(--blue, #5b9bd9); background:#0a0f18; white-space:pre-wrap;
+}
+
+#stepWorkbench button:focus-visible, #stepWorkbench input:focus-visible,
+#stepWorkbench textarea:focus-visible, #stepWorkbench summary:focus-visible, #stepWorkbench pre:focus-visible{
+  outline:3px solid var(--blue, #5b9bd9); outline-offset:2px;
+}
