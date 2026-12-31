@@ -291,6 +291,43 @@
   }
 
   /* ------------------------------------------------------------------
+     Editor keyboard use (WP 2.4)
+     Tab puts 4 spaces in the editor. A keyboard user must be able to leave it, so:
+     press Escape, then Tab, to move focus on. Any other key turns the spaces back on.
+     ------------------------------------------------------------------ */
+  function setupEditorAccessibility() {
+    const ta = byId('codeEditor');
+    ta.setAttribute('aria-label', 'Python code editor');
+    ta.setAttribute('aria-describedby', 'editorHint');
+
+    const hint = document.createElement('p');
+    hint.id = 'editorHint';
+    hint.className = 'kbdHint';
+    hint.innerHTML = 'Keyboard: <kbd>Tab</kbd> adds spaces. To leave the editor, press <kbd>Esc</kbd> then <kbd>Tab</kbd>.';
+    ta.insertAdjacentElement('afterend', hint);
+
+    // The console is scrollable, so keyboard users must be able to focus it to scroll it.
+    consoleEl.tabIndex = 0;
+    consoleEl.setAttribute('role', 'log');
+    consoleEl.setAttribute('aria-label', 'Program output');
+
+    let tabMovesFocus = false;
+    ta.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { tabMovesFocus = true; return; }
+      if (e.key === 'Tab') {
+        if (tabMovesFocus) { tabMovesFocus = false; return; }   // let the browser move focus
+        e.preventDefault();
+        const s = ta.selectionStart, end = ta.selectionEnd;
+        ta.value = ta.value.slice(0, s) + '    ' + ta.value.slice(end);
+        ta.selectionStart = ta.selectionEnd = s + 4;
+        return;
+      }
+      if (e.key !== 'Shift') tabMovesFocus = false;
+    });
+    ta.addEventListener('blur', () => { tabMovesFocus = false; });
+  }
+
+  /* ------------------------------------------------------------------
      Start: wire the buttons, draw the first lesson, load Python
      ------------------------------------------------------------------ */
   function start(config) {
@@ -302,16 +339,7 @@
     byId('runBtn').addEventListener('click', runCode);
     byId('stopBtn').addEventListener('click', stopCode);
 
-    // Tab key puts 4 spaces in the editor instead of moving focus.
-    byId('codeEditor').addEventListener('keydown', (e) => {
-      if (e.key === 'Tab') {
-        e.preventDefault();
-        const ta = e.target;
-        const s = ta.selectionStart, end = ta.selectionEnd;
-        ta.value = ta.value.slice(0, s) + '    ' + ta.value.slice(end);
-        ta.selectionStart = ta.selectionEnd = s + 4;
-      }
-    });
+    setupEditorAccessibility();
 
     renderNav();
     renderLesson();
