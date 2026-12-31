@@ -74,6 +74,7 @@ python3 -m unittest -v test_compass.CompassTests.test_cardinal_boundaries
 ### Progress and Mu file names (lessons)
 
 - Shared lesson code lives in `TechTopia_Industry_Challenge_Intro_Lessons_SenseHat/assets/`. Pages load it with plain `<script src>` and `<link>`; do not use `fetch()` or ES modules, because they fail from `file://`.
+- `assets/lesson-base.css` holds the CSS that is identical in Lessons 4 and 5 (each page keeps its own colours and anything that differs). `assets/lesson-engine.js` holds the shared lesson behaviour: step list, editor, console, Run and Stop, and the Python start-up. A page passes in its lesson data and Python shims through `TechTopiaLesson.start({...})`; see the comment at the top of the file. Keep the `const *_SRC` shim sources inside the page, because the test extractor reads them from there. Lesson 4 uses these now; Lesson 5 still has its own copy.
 - `assets/progress.js` saves **progress only** (step ticks, reflections, checklists) in the browser's `localStorage`, under the group's name (`team1` to `team4`). Student code stays in Mu files on the pi-top and is never stored by the page. Keys look like `techtopia:v1:<group>:<name>`.
 - Each group keeps its work in `~/TechTopia/<team>/` (for example `~/TechTopia/team2/`).
 - Name each version of a program `<project>_v<NN>.py` with two digits, for example `station_monitor_v04.py`.

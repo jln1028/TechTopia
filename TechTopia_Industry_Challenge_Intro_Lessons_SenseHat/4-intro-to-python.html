@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lesson-base.css">
 <style>
   :root{
     --bg:#0d1420;
@@ -26,8 +27,6 @@
     --sans:'IBM Plex Sans', -apple-system, Segoe UI, sans-serif;
     --display:'Space Grotesk', var(--sans);
   }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
   body{
     background:
       radial-gradient(1100px 750px at 12% -8%, #1b2a44 0%, transparent 60%),
@@ -37,10 +36,6 @@
   }
   a{color:var(--blue);}
 
-  header{
-    padding:22px clamp(16px,3vw,40px) 16px; border-bottom:1px solid var(--border-soft);
-    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
-  }
   .badge{
     width:44px; height:44px; border-radius:10px; flex:none; position:relative;
     background:linear-gradient(155deg,#20304a,#0e1524); border:1px solid var(--border);
@@ -58,10 +53,6 @@
   }
   @media (max-width:1120px){ .layout{grid-template-columns:1fr;} }
 
-  nav#lessonNav{
-    position:sticky; top:16px; display:flex; flex-direction:column; gap:6px;
-    background:var(--panel); border:1px solid var(--border-soft); border-radius:12px; padding:10px;
-  }
   nav#lessonNav .navlabel{font-family:var(--mono); font-size:.68rem; color:var(--muted-dim); padding:6px 8px 2px;}
   .navbtn{
     display:flex; align-items:baseline; gap:8px; text-align:left; background:transparent;
@@ -69,65 +60,29 @@
     font-family:var(--sans); font-size:.85rem; line-height:1.25; width:100%;
   }
   .navbtn .n{font-family:var(--mono); font-size:.72rem; color:var(--muted-dim); flex:none;}
-  .navbtn:hover{background:var(--panel2); color:var(--text);}
   .navbtn.active{background:#20283a; border-color:var(--border); color:var(--text);}
   .navbtn.active .n{color:var(--yellow);}
 
-  section#lessonPanel{min-width:0; display:flex; flex-direction:column; gap:16px;}
-  .card{background:var(--panel); border:1px solid var(--border-soft); border-radius:12px; padding:18px 20px;}
   #lessonIntro h2{font-family:var(--display); font-size:1.22rem; margin:0 0 10px;}
-  #lessonIntro h3{font-family:var(--display); font-size:1rem; margin:20px 0 8px; color:var(--text);}
   #lessonIntro p{color:var(--muted); font-size:.92rem; line-height:1.62; margin:0 0 12px;}
-  #lessonIntro p:last-child{margin-bottom:0;}
   #lessonIntro code{
     background:#0a0f18; border:1px solid var(--border-soft); border-radius:4px; padding:1px 6px;
     font-family:var(--mono); font-size:.84em; color:var(--yellow);
   }
-  #lessonIntro ol, #lessonIntro ul.plain{color:var(--muted); font-size:.92rem; line-height:1.65; margin:0 0 12px; padding-left:20px;}
   #lessonIntro li{margin-bottom:6px;}
-  #lessonIntro strong{color:var(--text);}
 
-  table.paramTable{width:100%; border-collapse:collapse; margin:6px 0 16px; font-size:.85rem;}
   table.paramTable th,table.paramTable td{border:1px solid var(--border-soft); padding:8px 10px; text-align:left; vertical-align:top;}
   table.paramTable th{background:var(--panel2); color:var(--yellow); font-family:var(--mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.4px; font-weight:500;}
-  table.paramTable td{color:var(--muted);}
-  table.paramTable td code{white-space:nowrap;}
 
   .note{background:#171f14; border-left:3px solid var(--yellow); border-radius:0 8px 8px 0; padding:10px 14px; margin:12px 0; font-size:.85rem; color:var(--muted); line-height:1.55;}
   .note b{color:var(--yellow);}
-  .skillTags{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 14px;}
-  .skillTags span{background:var(--panel2); border:1px solid var(--border); color:var(--muted); font-family:var(--mono); font-size:.72rem; padding:4px 9px; border-radius:20px;}
-  .ctaRow{margin-top:14px;}
   button.cta{background:var(--yellow); color:#241c02; border:none; border-radius:8px; padding:10px 18px; font-weight:600; font-size:.86rem; cursor:pointer; font-family:var(--sans);}
   button.cta:hover{filter:brightness(1.06);}
 
-  .exampleBar{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
-  .exampleBar label{font-size:.78rem; color:var(--muted-dim); font-family:var(--mono);}
-  select#exampleSelect{
-    background:var(--panel2); color:var(--text); border:1px solid var(--border);
-    border-radius:7px; padding:7px 10px; font-family:var(--sans); font-size:.85rem;
-  }
-
-  .editorCard{padding:0; overflow:hidden;}
-  .editorTop{display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid var(--border-soft); background:var(--panel2);}
-  .dots{display:flex; gap:6px; margin-right:4px;}
-  .dots span{width:9px;height:9px;border-radius:50%; display:inline-block;}
-  .dots span:nth-child(1){background:#ff6767;}
-  .dots span:nth-child(2){background:#ffc655;}
-  .dots span:nth-child(3){background:#63e6a0;}
-  .editorTop .fname{font-family:var(--mono); font-size:.78rem; color:var(--muted);}
-  .editorTop .spacer{flex:1;}
-  button.ctrl{font-family:var(--sans); font-weight:600; font-size:.82rem; border-radius:7px; padding:7px 14px; cursor:pointer; border:1px solid transparent; display:inline-flex; align-items:center; gap:6px;}
   button.run{background:var(--yellow); color:#241c02; border-color:var(--yellow);}
-  button.run:disabled{opacity:.45; cursor:not-allowed;}
   button.stop{background:transparent; color:var(--danger); border-color:#5a2c34;}
-  button.stop:disabled{opacity:.35; cursor:not-allowed;}
-  button.ghost{background:transparent; color:var(--muted); border-color:var(--border);}
-  button.ghost:hover{color:var(--text); border-color:var(--muted-dim);}
-  #status{font-family:var(--mono); font-size:.75rem; color:var(--muted-dim); white-space:nowrap;}
   #status.busy{color:var(--yellow);}
   #status.err{color:var(--danger);}
-  #status.ok{color:var(--green);}
 
   textarea#codeEditor{
     width:100%; height:300px; resize:vertical; background:#090e17; color:#e4ecf7;
@@ -141,14 +96,11 @@
     background:#070b12; color:#cfe0f5;
   }
   pre#consoleOutput .err{color:var(--danger);}
-  pre#consoleOutput .sys{color:var(--muted-dim); font-style:italic;}
-  pre#consoleOutput .ok{color:var(--green);}
   .termInputRow{display:flex; gap:6px; align-items:center;}
   .termInputRow .prompt{color:var(--yellow); white-space:pre;}
   .termInputRow input{flex:1; background:transparent; border:none; outline:none; color:#fff; font-family:var(--mono); font-size:.8rem; border-bottom:1px dashed var(--muted-dim);}
 
   #ideasBox h3{font-family:var(--display); font-size:.95rem; margin:0 0 8px; color:var(--blue); display:flex; align-items:center; gap:8px;}
-  #ideasBox ul{margin:0; padding-left:18px; color:var(--muted); font-size:.86rem; line-height:1.65;}
 
   /* ---------- turtle / output panel ---------- */
   aside#devicePanel{display:flex; flex-direction:column; gap:14px; position:sticky; top:16px;}
@@ -171,9 +123,6 @@
     flex-direction:column; gap:14px; z-index:50; font-family:var(--mono); color:var(--muted);
   }
   #loadOverlay .spin{width:34px;height:34px;border-radius:50%; border:3px solid #223049; border-top-color:var(--yellow); animation:spin 0.9s linear infinite;}
-  @keyframes spin{to{transform:rotate(360deg);}}
-  #loadOverlay small{color:var(--muted-dim); max-width:320px; text-align:center; line-height:1.5;}
-  .hidden{display:none !important;}
 
   footer{text-align:center; color:var(--muted-dim); font-size:.74rem; padding:10px 20px 30px; font-family:var(--mono);}
 </style>
@@ -262,6 +211,7 @@
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
 <script src="assets/progress.js"></script>
+<script src="assets/lesson-engine.js"></script>
 <script>
 /* ======================================================================
    1. Fake `turtle` module (real Python, runs inside Pyodide)
@@ -531,18 +481,7 @@ document.getElementById('clearCanvasBtn').addEventListener('click', () => {
 
 /* ---- console + input() ---- */
 const consoleEl = document.getElementById('consoleOutput');
-function logToConsole(text, cls){
-  if (consoleEl.querySelector('.sys') && consoleEl.children.length === 1 && consoleEl.textContent.includes('will appear here')){
-    consoleEl.innerHTML = '';
-  }
-  const span = document.createElement('span');
-  if (cls) span.className = cls;
-  span.textContent = text + '\n';
-  consoleEl.appendChild(span);
-  consoleEl.scrollTop = consoleEl.scrollHeight;
-  while (consoleEl.childNodes.length > 500) consoleEl.removeChild(consoleEl.firstChild);
-}
-document.getElementById('clearConsoleBtn').addEventListener('click', () => { consoleEl.innerHTML = ''; });
+const logToConsole = (text, cls) => TechTopiaLesson.logToConsole(text, cls);
 
 window.__pendingInputCancel = null;
 window.jsPrompt = (promptText) => new Promise((resolve, reject) => {
@@ -1100,200 +1039,26 @@ print(f"On a {adjective} morning, my {noun} started {verb} all the way to {place
 ];
 
 /* ======================================================================
-   4. Nav + lesson rendering
-   ====================================================================== */
-let activeLessonIndex = 0;
-let activeExampleIndex = 0;
-
-function renderNav(){
-  const nav = document.getElementById('lessonNav');
-  nav.innerHTML = '<div class="navlabel">LESSON STEPS</div>';
-  let stepNum = 0;
-  LESSONS.forEach((lesson, i) => {
-    const b = document.createElement('button');
-    const isStep = lesson.examples && lesson.examples.length;
-    b.className = 'navbtn' + (i === activeLessonIndex ? ' active' : '') + (isStep && TechTopiaProgress.isDone(lesson.id) ? ' done' : '');
-    const label = isStep ? String(++stepNum) : (lesson.id === 'overview' ? '\u2605' : '\u2192');
-    b.innerHTML = `<span class="n">${label}</span><span>${lesson.title}</span>`;
-    b.addEventListener('click', () => selectLesson(i));
-    nav.appendChild(b);
-  });
-}
-function selectLesson(i){
-  activeLessonIndex = i; activeExampleIndex = 0;
-  renderNav(); renderLesson();
-}
-function renderLesson(){
-  const lesson = LESSONS[activeLessonIndex];
-  document.getElementById('lessonIntro').innerHTML = lesson.intro;
-
-  const hasExamples = !!(lesson.examples && lesson.examples.length);
-  document.getElementById('exampleBarCard').style.display = hasExamples ? '' : 'none';
-  document.getElementById('editorCardEl').style.display = hasExamples ? '' : 'none';
-  document.getElementById('consoleWrap').style.display = hasExamples ? '' : 'none';
-
-  if (hasExamples){
-    const sel = document.getElementById('exampleSelect');
-    sel.innerHTML = '';
-    lesson.examples.forEach((ex,i) => {
-      const opt = document.createElement('option');
-      opt.value = i; opt.textContent = ex.name;
-      sel.appendChild(opt);
-    });
-    sel.value = activeExampleIndex;
-    sel.onchange = () => { activeExampleIndex = parseInt(sel.value,10); loadExampleIntoEditor(); };
-    loadExampleIntoEditor();
-  }
-
-  const hasIdeas = !!(lesson.ideas && lesson.ideas.length);
-  document.getElementById('ideasBox').style.display = hasIdeas ? '' : 'none';
-  if (hasIdeas){
-    document.getElementById('ideasBox').querySelector('h3').innerHTML = '&#9733; ' + (lesson.ideasTitle || 'Try it yourself');
-    const ul = document.getElementById('ideasList');
-    ul.innerHTML = '';
-    lesson.ideas.forEach(txt => { const li = document.createElement('li'); li.innerHTML = txt; ul.appendChild(li); });
-  }
-
-  renderStepCard();
-}
-function renderStepCard(){
-  const lesson = LESSONS[activeLessonIndex];
-  TechTopiaProgress.renderStepCard(document.getElementById('stepCard'), lesson.id, { mufile: lesson.mufile });
-}
-function loadExampleIntoEditor(){
-  const lesson = LESSONS[activeLessonIndex];
-  const ex = lesson.examples[activeExampleIndex];
-  document.getElementById('codeEditor').value = ex.code;
-  document.getElementById('fileName').textContent = lesson.id + '_' + (activeExampleIndex+1) + '.py';
-}
-document.getElementById('resetBtn').addEventListener('click', loadExampleIntoEditor);
-
-document.getElementById('codeEditor').addEventListener('keydown', (e) => {
-  if (e.key === 'Tab'){
-    e.preventDefault();
-    const ta = e.target;
-    const start = ta.selectionStart, end = ta.selectionEnd;
-    ta.value = ta.value.slice(0,start) + '    ' + ta.value.slice(end);
-    ta.selectionStart = ta.selectionEnd = start + 4;
-  }
-});
-
-/* ======================================================================
-   5. Source transforms (cooperative sleep / loops / input)
-   ====================================================================== */
-function injectYields(code){
-  return code.replace(/while\s+[^\n:]*:\s*\n([ \t]+)/g, (m, indent) => m + 'await __yield__()\n' + indent);
-}
-function awaitBefore(code, pattern){
-  return code.replace(pattern, function(match){
-    const offset = arguments[arguments.length - 2];
-    const str = arguments[arguments.length - 1];
-    const before = str.slice(Math.max(0, offset-6), offset);
-    if (/await\s*$/.test(before)) return match;
-    return 'await ' + match;
-  });
-}
-function transformCode(code){
-  let out = injectYields(code);
-  out = awaitBefore(out, /\b((?:time\.)?sleep)\(/g);
-  out = awaitBefore(out, /\b(input)\(/g);
-  return out;
-}
-
-/* ======================================================================
-   6. Pyodide setup + run/stop
-   ====================================================================== */
-let pyodide = null;
-let running = false;
-
-function setStatus(text, cls){
-  const el = document.getElementById('status');
-  el.textContent = text; el.className = cls || '';
-}
-
-async function initPyodide(){
-  try{
-    pyodide = await loadPyodide();
-    pyodide.setStdout({ batched: (s) => logToConsole(s) });
-    pyodide.setStderr({ batched: (s) => logToConsole(s, 'err') });
-    pyodide.FS.writeFile('/turtle.py', TURTLE_SRC);
-    pyodide.runPython("import sys\nif '/' not in sys.path: sys.path.insert(0, '/')\n");
-    await pyodide.runPythonAsync(SETUP_SRC);
-    document.getElementById('loadOverlay').classList.add('hidden');
-    document.getElementById('runBtn').disabled = false;
-    setStatus('ready', 'ok');
-  } catch(err){
-    document.getElementById('loadOverlay').innerHTML =
-      '<div style="color:#ff6b6b; font-family:IBM Plex Mono, monospace; max-width:420px; text-align:center;">'+
-      "Couldn't start the Python engine.<br><br><small style=\"color:#93a6c2;\">"+
-      'This usually means the browser blocked a script from cdn.jsdelivr.net. Try a different network/browser.</small></div>';
-    console.error(err);
-  }
-}
-
-async function runCode(){
-  if (!pyodide || running) return;
-  running = true;
-  window.stopRequested = false;
-  document.getElementById('runBtn').disabled = true;
-  document.getElementById('stopBtn').disabled = false;
-  setStatus('running\u2026', 'busy');
-  consoleEl.innerHTML = '';
-  window.turtleReset();
-  document.getElementById('turtleHint').style.display = 'flex';
-
-  const raw = document.getElementById('codeEditor').value;
-  const code = transformCode(raw);
-  // Fresh turtle every Run: drop the cached module so position/heading/pen don't carry over from the last program
-  pyodide.runPython("import sys\nsys.modules.pop('turtle', None)\n");
-
-  try{
-    const ns = pyodide.globals.get('dict')();
-    ns.set('__name__', '__main__');
-    try{
-      await pyodide.runPythonAsync(code, { globals: ns });
-      setStatus('finished', 'ok');
-      logToConsole('\u2713 Program finished.', 'ok');
-    } finally {
-      ns.destroy();
-    }
-  } catch(err){
-    const msg = (err && err.message) ? err.message : String(err);
-    if (msg.includes('KeyboardInterrupt')){
-      setStatus('stopped', 'err');
-      logToConsole('\u23f9 Stopped.', 'sys');
-    } else {
-      setStatus('error', 'err');
-      logToConsole(msg, 'err');
-    }
-  } finally {
-    running = false;
-    document.getElementById('runBtn').disabled = false;
-    document.getElementById('stopBtn').disabled = true;
-  }
-}
-function stopCode(){
-  window.stopRequested = true;
-  if (window.__pendingInputCancel) window.__pendingInputCancel();
-}
-document.getElementById('runBtn').addEventListener('click', runCode);
-document.getElementById('stopBtn').addEventListener('click', stopCode);
-
-/* ======================================================================
-   7. Boot
+   4. Boot: the shared lesson engine (assets/lesson-engine.js) does the rest
    ====================================================================== */
 const PAGE_VERSION = 'v2.0-dev';
 document.getElementById('pageVersion').textContent = 'Lesson 4 page ' + PAGE_VERSION;
-renderNav();
-renderLesson();
-initPyodide();
-TechTopiaProgress.init({
-  lesson: 'lesson4',
-  steps: LESSONS.filter(l => l.examples && l.examples.length).map(l => l.id),
-  version: PAGE_VERSION,
-  chip: document.getElementById('progressChip'),
-  onChange: () => { renderNav(); renderStepCard(); },
-  onStepChange: renderNav,
+TechTopiaLesson.start({
+  lessons: LESSONS,
+  awaitPatterns: [/\b((?:time\.)?sleep)\(/g, /\b(input)\(/g],
+  shimFiles: [{ path: '/turtle.py', source: TURTLE_SRC }],
+  setupSrc: SETUP_SRC,
+  consoleCap: 500,
+  overlayDetail: 'This usually means the browser blocked a script from cdn.jsdelivr.net. Try a different network/browser.',
+  overlayDetailColour: '#93a6c2',
+  beforeRun: (py) => {
+    window.turtleReset();
+    document.getElementById('turtleHint').style.display = 'flex';
+    // Fresh turtle every Run: drop the cached module so position/heading/pen don't carry over from the last program
+    py.runPython("import sys\nsys.modules.pop('turtle', None)\n");
+  },
+  onStop: () => { if (window.__pendingInputCancel) window.__pendingInputCancel(); },
+  progress: { lesson: 'lesson4', version: PAGE_VERSION, chipId: 'progressChip' },
 });
 </script>
 <p style="max-width:60rem;margin:2rem auto;padding:1rem;font:13px/1.5 system-ui,sans-serif;color:#6b7280;border-top:1px solid #d1d5db">Adapted from <a href="https://www.raspberrypi.org">Raspberry Pi Foundation</a> learning resources, including <a href="https://projects.raspberrypi.org/en/projects/physical-computing">Physical Computing with Python</a> and <a href="https://projects.raspberrypi.org/en/projects/getting-started-with-the-sense-hat">Getting started with the Sense HAT</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Changes were made for the TechTopia classroom, including AI-assisted drafting. Not endorsed by the Raspberry Pi Foundation. See <code>NOTICE.md</code> in the repository.</p>
