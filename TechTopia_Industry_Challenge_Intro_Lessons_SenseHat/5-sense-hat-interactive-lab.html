@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lesson-base.css">
 <style>
   :root{
     --bg:#0a0e17;
@@ -27,8 +28,6 @@
     --sans: 'IBM Plex Sans', -apple-system, Segoe UI, sans-serif;
     --display: 'Space Grotesk', var(--sans);
   }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
   body{
     background: radial-gradient(1200px 800px at 15% -10%, #142244 0%, transparent 60%),
                 radial-gradient(1000px 700px at 110% 10%, #1a1533 0%, transparent 55%),
@@ -38,13 +37,7 @@
     min-height:100vh;
   }
   a{color:var(--cyan);}
-
   /* ---------- header ---------- */
-  header{
-    padding:22px clamp(16px,3vw,40px) 16px;
-    border-bottom:1px solid var(--border-soft);
-    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
-  }
   .badge{
     width:44px;height:44px;border-radius:9px;
     background:
@@ -60,7 +53,6 @@
   }
   header p{margin:2px 0 0; color:var(--muted); font-size:.88rem;}
   header .tagline{margin-left:auto; text-align:right; color:var(--muted-dim); font-size:.78rem; max-width:280px; line-height:1.4;}
-
   /* ---------- layout ---------- */
   .layout{
     display:grid;
@@ -72,16 +64,7 @@
   @media (max-width:1080px){
     .layout{grid-template-columns:1fr; }
   }
-
   /* ---------- nav ---------- */
-  nav#lessonNav{
-    position:sticky; top:16px;
-    display:flex; flex-direction:column; gap:6px;
-    background:var(--panel);
-    border:1px solid var(--border-soft);
-    border-radius:12px;
-    padding:10px;
-  }
   nav#lessonNav .navlabel{
     font-family:var(--mono); font-size:.7rem; color:var(--muted-dim);
     padding:6px 8px 2px;
@@ -93,40 +76,19 @@
     font-family:var(--sans); font-size:.86rem; line-height:1.25;
   }
   .navbtn .n{font-family:var(--mono); font-size:.75rem; color:var(--muted-dim); flex:none;}
-  .navbtn:hover{background:var(--panel2); color:var(--text);}
   .navbtn.active{background:#1a2c4d; border-color:var(--border); color:var(--text);}
   .navbtn.active .n{color:var(--amber);}
-
   /* ---------- main lesson panel ---------- */
-  section#lessonPanel{min-width:0; display:flex; flex-direction:column; gap:16px;}
-  .card{
-    background:var(--panel);
-    border:1px solid var(--border-soft);
-    border-radius:12px;
-    padding:18px 20px;
-  }
   #lessonIntro h2{
     font-family:var(--display); font-size:1.25rem; margin:0 0 10px;
   }
-  #lessonIntro h3{
-    font-family:var(--display); font-size:1rem; margin:20px 0 8px; color:var(--text);
-  }
   #lessonIntro p{color:var(--muted); font-size:.92rem; line-height:1.6; margin:0 0 12px;}
-  #lessonIntro p:last-child{margin-bottom:0;}
   #lessonIntro code{
     background:#0b1120; border:1px solid var(--border-soft); border-radius:4px;
     padding:1px 6px; font-family:var(--mono); font-size:.84em; color:var(--cyan);
   }
-  #lessonIntro ol, #lessonIntro ul.plain{
-    color:var(--muted); font-size:.92rem; line-height:1.65; margin:0 0 12px; padding-left:20px;
-  }
   #lessonIntro ol li, #lessonIntro ul.plain li{margin-bottom:6px;}
-  #lessonIntro strong{color:var(--text);}
   #lessonIntro a{color:var(--cyan);}
-
-  table.paramTable{
-    width:100%; border-collapse:collapse; margin:6px 0 16px; font-size:.85rem;
-  }
   table.paramTable th, table.paramTable td{
     border:1px solid var(--border-soft); padding:8px 10px; text-align:left; vertical-align:top;
   }
@@ -134,16 +96,12 @@
     background:var(--panel2); color:var(--amber); font-family:var(--mono); font-size:.72rem;
     text-transform:uppercase; letter-spacing:.4px; font-weight:500;
   }
-  table.paramTable td{color:var(--muted);}
-  table.paramTable td code{white-space:nowrap;}
-
   .note{
     background:#16223a; border-left:3px solid var(--amber);
     border-radius:0 8px 8px 0; padding:10px 14px; margin:12px 0;
     font-size:.85rem; color:var(--muted); line-height:1.55;
   }
   .note b{color:var(--amber);}
-
   .diagram{
     display:flex; justify-content:center; margin:14px 0; background:#0b1120;
     border:1px solid var(--border-soft); border-radius:10px; padding:14px;
@@ -152,62 +110,20 @@
   .diagram figcaption{
     text-align:center; color:var(--muted-dim); font-size:.74rem; font-family:var(--mono); margin-top:6px;
   }
-
   pre.pseudo{
     background:#0b1120; border:1px solid var(--border-soft); border-radius:8px;
     padding:14px 16px; font-family:var(--mono); font-size:.8rem; color:#9db3d6; line-height:1.6;
     overflow-x:auto; margin:10px 0 16px;
   }
-
-  .skillTags{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 14px;}
-  .skillTags span{
-    background:var(--panel2); border:1px solid var(--border); color:var(--muted);
-    font-family:var(--mono); font-size:.72rem; padding:4px 9px; border-radius:20px;
-  }
-
-  .ctaRow{margin-top:14px;}
   button.cta{
     background:var(--amber); color:#241706; border:none; border-radius:8px;
     padding:10px 18px; font-weight:600; font-size:.86rem; cursor:pointer; font-family:var(--sans);
   }
   button.cta:hover{filter:brightness(1.08);}
-
-  .exampleBar{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
-  .exampleBar label{font-size:.78rem; color:var(--muted-dim); font-family:var(--mono);}
-  select#exampleSelect{
-    background:var(--panel2); color:var(--text); border:1px solid var(--border);
-    border-radius:7px; padding:7px 10px; font-family:var(--sans); font-size:.85rem;
-  }
-
-  .editorCard{padding:0; overflow:hidden;}
-  .editorTop{
-    display:flex; align-items:center; gap:10px;
-    padding:10px 14px; border-bottom:1px solid var(--border-soft);
-    background:var(--panel2);
-  }
-  .dots{display:flex; gap:6px; margin-right:4px;}
-  .dots span{width:9px;height:9px;border-radius:50%; display:inline-block;}
-  .dots span:nth-child(1){background:#ff6767;}
-  .dots span:nth-child(2){background:#ffc655;}
-  .dots span:nth-child(3){background:#63e6a0;}
-  .editorTop .fname{font-family:var(--mono); font-size:.78rem; color:var(--muted);}
-  .editorTop .spacer{flex:1;}
-  button.ctrl{
-    font-family:var(--sans); font-weight:600; font-size:.82rem;
-    border-radius:7px; padding:7px 14px; cursor:pointer; border:1px solid transparent;
-    display:inline-flex; align-items:center; gap:6px;
-  }
   button.run{background:var(--amber); color:#241706; border-color:var(--amber);}
-  button.run:disabled{opacity:.45; cursor:not-allowed;}
   button.stop{background:transparent; color:var(--red); border-color:#5a2c34;}
-  button.stop:disabled{opacity:.35; cursor:not-allowed;}
-  button.ghost{background:transparent; color:var(--muted); border-color:var(--border);}
-  button.ghost:hover{color:var(--text); border-color:var(--muted-dim);}
-  #status{font-family:var(--mono); font-size:.75rem; color:var(--muted-dim); white-space:nowrap;}
   #status.busy{color:var(--amber);}
   #status.err{color:var(--red);}
-  #status.ok{color:var(--green);}
-
   textarea#codeEditor{
     width:100%; height:340px; resize:vertical;
     background:#0b1120; color:#dbe6f7;
@@ -216,7 +132,6 @@
     padding:16px 18px; tab-size:4;
     display:block;
   }
-
   #consoleWrap .editorTop .fname{color:var(--muted);}
   pre#consoleOutput{
     margin:0; padding:14px 18px; height:150px; overflow-y:auto;
@@ -224,15 +139,10 @@
     background:#080c16; color:#c7d4ea;
   }
   pre#consoleOutput .err{color:var(--red);}
-  pre#consoleOutput .sys{color:var(--muted-dim); font-style:italic;}
-  pre#consoleOutput .ok{color:var(--green);}
-
   #ideasBox h3{
     font-family:var(--display); font-size:.95rem; margin:0 0 8px; color:var(--cyan);
     display:flex; align-items:center; gap:8px;
   }
-  #ideasBox ul{margin:0; padding-left:18px; color:var(--muted); font-size:.86rem; line-height:1.65;}
-
   /* ---------- device panel ---------- */
   aside#devicePanel{display:flex; flex-direction:column; gap:16px; position:sticky; top:16px;}
   .deviceShell{
@@ -259,7 +169,6 @@
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.02);
     transition:background-color .06s linear, box-shadow .06s linear;
   }
-
   .sensorGroup{margin-top:16px;}
   .sensorGroup+.sensorGroup{margin-top:18px; padding-top:16px; border-top:1px solid var(--border-soft);}
   .sensorGroup h4{
@@ -295,7 +204,6 @@
   button.shake:hover{background:#3a1b2a;}
   .readout{font-family:var(--mono); font-size:.72rem; color:var(--muted-dim); margin-top:8px; line-height:1.6;}
   .readout span{color:var(--muted);}
-
   #loadOverlay{
     position:fixed; inset:0; background:#05070dee; display:flex; align-items:center; justify-content:center;
     flex-direction:column; gap:14px; z-index:50; font-family:var(--mono); color:var(--muted);
@@ -304,10 +212,6 @@
     width:34px;height:34px;border-radius:50%; border:3px solid #223049; border-top-color:var(--amber);
     animation:spin 0.9s linear infinite;
   }
-  @keyframes spin{to{transform:rotate(360deg);}}
-  #loadOverlay small{color:var(--muted-dim); max-width:320px; text-align:center; line-height:1.5;}
-  .hidden{display:none !important;}
-
   footer{
     text-align:center; color:var(--muted-dim); font-size:.75rem; padding:10px 20px 30px; font-family:var(--mono);
   }
@@ -422,6 +326,7 @@
 <footer>Runs entirely in your browser via Pyodide &middot; nothing you type is uploaded anywhere &middot; safe to leave open on a classroom projector</footer>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="assets/lesson-engine.js"></script>
 <script>
 /* ======================================================================
    1. THE FAKE sense_hat MODULE (real Python, runs inside Pyodide)
@@ -1389,217 +1294,23 @@ sense.show_message(msg, scroll_speed=0.05, text_colour=[100, 100, 100])` },
 ];
 
 /* ======================================================================
-   4. UI wiring
+   4. Boot: the shared lesson engine (assets/lesson-engine.js) does the rest
    ====================================================================== */
-let activeLessonIndex = 0;
-let activeExampleIndex = 0;
-
-function renderNav(){
-  const nav = document.getElementById('lessonNav');
-  nav.innerHTML = '<div class="navlabel">LESSON STEPS</div>';
-  let stepNum = 0;
-  LESSONS.forEach((lesson, i) => {
-    const b = document.createElement('button');
-    b.className = 'navbtn' + (i === activeLessonIndex ? ' active' : '');
-    const isStep = lesson.examples && lesson.examples.length;
-    const label = isStep ? String(++stepNum) : (lesson.id === 'overview' ? '\u2605' : '\u2192');
-    b.innerHTML = `<span class="n">${label}</span><span>${lesson.title}</span>`;
-    b.addEventListener('click', () => selectLesson(i));
-    nav.appendChild(b);
-  });
-}
-
-function selectLesson(i){
-  activeLessonIndex = i;
-  activeExampleIndex = 0;
-  renderNav();
-  renderLesson();
-}
-
-function renderLesson(){
-  const lesson = LESSONS[activeLessonIndex];
-  document.getElementById('lessonIntro').innerHTML = lesson.intro;
-
-  const hasExamples = !!(lesson.examples && lesson.examples.length);
-  document.getElementById('exampleBarCard').style.display = hasExamples ? '' : 'none';
-  document.getElementById('editorCardEl').style.display = hasExamples ? '' : 'none';
-  document.getElementById('consoleWrap').style.display = hasExamples ? '' : 'none';
-
-  if (hasExamples){
-    const sel = document.getElementById('exampleSelect');
-    sel.innerHTML = '';
-    lesson.examples.forEach((ex, i) => {
-      const opt = document.createElement('option');
-      opt.value = i;
-      opt.textContent = ex.name;
-      sel.appendChild(opt);
-    });
-    sel.value = activeExampleIndex;
-    sel.onchange = () => { activeExampleIndex = parseInt(sel.value,10); loadExampleIntoEditor(); };
-    document.getElementById('fileName').textContent = lesson.id + '_' + (activeExampleIndex+1) + '.py';
-    loadExampleIntoEditor();
-  }
-
-  const hasIdeas = !!(lesson.ideas && lesson.ideas.length);
-  document.getElementById('ideasBox').style.display = hasIdeas ? '' : 'none';
-  if (hasIdeas){
-    document.getElementById('ideasTitle').innerHTML = '&#9733; ' + (lesson.ideasTitle || 'Try it yourself');
-    const ideas = document.getElementById('ideasList');
-    ideas.innerHTML = '';
-    lesson.ideas.forEach(txt => {
-      const li = document.createElement('li');
-      li.innerHTML = txt;
-      ideas.appendChild(li);
-    });
-  }
-}
-
-function loadExampleIntoEditor(){
-  const lesson = LESSONS[activeLessonIndex];
-  const ex = lesson.examples[activeExampleIndex];
-  document.getElementById('codeEditor').value = ex.code;
-  document.getElementById('fileName').textContent = lesson.id + '_' + (activeExampleIndex+1) + '.py';
-}
-
-document.getElementById('resetBtn').addEventListener('click', loadExampleIntoEditor);
-
-/* tab key -> 4 spaces in the editor */
-document.getElementById('codeEditor').addEventListener('keydown', (e) => {
-  if (e.key === 'Tab'){
-    e.preventDefault();
-    const ta = e.target;
-    const start = ta.selectionStart, end = ta.selectionEnd;
-    ta.value = ta.value.slice(0,start) + '    ' + ta.value.slice(end);
-    ta.selectionStart = ta.selectionEnd = start + 4;
-  }
+TechTopiaLesson.start({
+  lessons: LESSONS,
+  awaitPatterns: [/\b((?:time\.)?sleep)\(/g, /\b(\w+\.show_message)\(/g],
+  shimFiles: [{ path: '/sense_hat.py', source: SENSE_HAT_SRC }],
+  setupSrc: SETUP_SRC,
+  consoleCap: 400,
+  overlayDetail: 'This usually means the browser blocked a script from cdn.jsdelivr.net. Try a different network/browser, or check the console for details.',
+  overlayDetailColour: '#8ea0c2',
+  beforeRun: () => {
+    window.ledSetAll(JSON.stringify([0,0,0]));
+    currentRotation = 0; flipHState = false; flipVState = false; applyTransform();
+  },
+  // The device panel must exist before the first lesson is drawn
+  bootExtras: () => { buildLedGrid(); updateReadout(); },
 });
-
-/* ======================================================================
-   5. Console helpers
-   ====================================================================== */
-const consoleEl = document.getElementById('consoleOutput');
-function logToConsole(text, cls){
-  if (consoleEl.querySelector('.sys') && consoleEl.children.length === 1 && consoleEl.textContent.includes('will appear here')){
-    consoleEl.innerHTML = '';
-  }
-  const span = document.createElement('span');
-  if (cls) span.className = cls;
-  span.textContent = text + '\n';
-  consoleEl.appendChild(span);
-  consoleEl.scrollTop = consoleEl.scrollHeight;
-  // cap length
-  while (consoleEl.childNodes.length > 400) consoleEl.removeChild(consoleEl.firstChild);
-}
-document.getElementById('clearConsoleBtn').addEventListener('click', () => { consoleEl.innerHTML = ''; });
-
-/* ======================================================================
-   6. Source transforms (make blocking sleep()/loops cooperative)
-   ====================================================================== */
-function injectYields(code){
-  return code.replace(/while\s+[^\n:]*:\s*\n([ \t]+)/g, (m, indent) => m + 'await __yield__()\n' + indent);
-}
-function awaitBefore(code, pattern){
-  return code.replace(pattern, (match, p1, offset, str) => {
-    const before = str.slice(Math.max(0, offset-6), offset);
-    if (/await\s*$/.test(before)) return match;
-    return 'await ' + match;
-  });
-}
-function transformCode(code){
-  let out = injectYields(code);
-  out = awaitBefore(out, /\b((?:time\.)?sleep)\(/g);
-  out = awaitBefore(out, /\b(\w+\.show_message)\(/g);
-  return out;
-}
-
-/* ======================================================================
-   7. Pyodide setup + run/stop
-   ====================================================================== */
-let pyodide = null;
-let running = false;
-
-function setStatus(text, cls){
-  const el = document.getElementById('status');
-  el.textContent = text;
-  el.className = cls || '';
-}
-
-async function initPyodide(){
-  try{
-    pyodide = await loadPyodide();
-    pyodide.setStdout({ batched: (s) => logToConsole(s) });
-    pyodide.setStderr({ batched: (s) => logToConsole(s, 'err') });
-    pyodide.FS.writeFile('/sense_hat.py', SENSE_HAT_SRC);
-    pyodide.runPython("import sys\nif '/' not in sys.path: sys.path.insert(0, '/')\n");
-    await pyodide.runPythonAsync(SETUP_SRC);
-    document.getElementById('loadOverlay').classList.add('hidden');
-    document.getElementById('runBtn').disabled = false;
-    setStatus('ready', 'ok');
-  } catch(err){
-    document.getElementById('loadOverlay').innerHTML =
-      '<div style="color:#ff6b6b; font-family:IBM Plex Mono, monospace; max-width:420px; text-align:center;">'+
-      'Couldn\'t start the Python engine.<br><br><small style="color:#8ea0c2;">' +
-      'This usually means the browser blocked a script from cdn.jsdelivr.net. '+
-      'Try a different network/browser, or check the console for details.</small></div>';
-    console.error(err);
-  }
-}
-
-async function runCode(){
-  if (!pyodide || running) return;
-  running = true;
-  window.stopRequested = false;
-  document.getElementById('runBtn').disabled = true;
-  document.getElementById('stopBtn').disabled = false;
-  setStatus('running\u2026', 'busy');
-  consoleEl.innerHTML = '';
-  window.ledSetAll(JSON.stringify([0,0,0]));
-  currentRotation = 0; flipHState = false; flipVState = false; applyTransform();
-
-  const raw = document.getElementById('codeEditor').value;
-  const code = transformCode(raw);
-
-  try{
-    const ns = pyodide.globals.get('dict')();
-    ns.set('__name__', '__main__');
-    try{
-      await pyodide.runPythonAsync(code, { globals: ns });
-      setStatus('finished', 'ok');
-      logToConsole('\u2713 Program finished.', 'ok');
-    } finally {
-      ns.destroy();
-    }
-  } catch(err){
-    const msg = (err && err.message) ? err.message : String(err);
-    if (msg.includes('KeyboardInterrupt')){
-      setStatus('stopped', 'err');
-      logToConsole('\u23f9 Stopped.', 'sys');
-    } else {
-      setStatus('error', 'err');
-      logToConsole(msg, 'err');
-    }
-  } finally {
-    running = false;
-    document.getElementById('runBtn').disabled = false;
-    document.getElementById('stopBtn').disabled = true;
-  }
-}
-
-function stopCode(){
-  window.stopRequested = true;
-}
-
-document.getElementById('runBtn').addEventListener('click', runCode);
-document.getElementById('stopBtn').addEventListener('click', stopCode);
-
-/* ======================================================================
-   8. Boot
-   ====================================================================== */
-buildLedGrid();
-renderNav();
-renderLesson();
-updateReadout();
-initPyodide();
 </script>
 <p style="max-width:60rem;margin:2rem auto;padding:1rem;font:13px/1.5 system-ui,sans-serif;color:#6b7280;border-top:1px solid #d1d5db">Adapted from <a href="https://projects.raspberrypi.org/en/projects/getting-started-with-the-sense-hat">Getting started with the Sense HAT</a> by the <a href="https://www.raspberrypi.org">Raspberry Pi Foundation</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Changes were made for the TechTopia classroom, including interactive recreation and AI-assisted drafting. Not endorsed by the Raspberry Pi Foundation. See <code>NOTICE.md</code> in the repository.</p>
 </body>
