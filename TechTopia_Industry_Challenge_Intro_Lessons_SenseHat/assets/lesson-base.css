@@ -1,0 +1,57 @@
+/*
+ * Shared base styles for Intro Lessons (Lessons 4 & 5).
+ * Rule: ONLY rules that are byte-identical (after whitespace normalization)
+ * in both Lessons 4 and 5 belong here. Page-specific differences stay in each page.
+ */
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+header{
+  padding:22px clamp(16px,3vw,40px) 16px; border-bottom:1px solid var(--border-soft);
+  display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+}
+nav#lessonNav{
+  position:sticky; top:16px; display:flex; flex-direction:column; gap:6px;
+  background:var(--panel); border:1px solid var(--border-soft); border-radius:12px; padding:10px;
+}
+.navbtn:hover{background:var(--panel2); color:var(--text);}
+section#lessonPanel{min-width:0; display:flex; flex-direction:column; gap:16px;}
+.card{background:var(--panel); border:1px solid var(--border-soft); border-radius:12px; padding:18px 20px;}
+#lessonIntro h3{font-family:var(--display); font-size:1rem; margin:20px 0 8px; color:var(--text);}
+#lessonIntro p:last-child{margin-bottom:0;}
+#lessonIntro ol, #lessonIntro ul.plain{color:var(--muted); font-size:.92rem; line-height:1.65; margin:0 0 12px; padding-left:20px;}
+#lessonIntro strong{color:var(--text);}
+table.paramTable{width:100%; border-collapse:collapse; margin:6px 0 16px; font-size:.85rem;}
+table.paramTable td{color:var(--muted);}
+table.paramTable td code{white-space:nowrap;}
+.skillTags{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 14px;}
+.skillTags span{background:var(--panel2); border:1px solid var(--border); color:var(--muted); font-family:var(--mono); font-size:.72rem; padding:4px 9px; border-radius:20px;}
+.ctaRow{margin-top:14px;}
+.exampleBar{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.exampleBar label{font-size:.78rem; color:var(--muted-dim); font-family:var(--mono);}
+select#exampleSelect{
+  background:var(--panel2); color:var(--text); border:1px solid var(--border);
+  border-radius:7px; padding:7px 10px; font-family:var(--sans); font-size:.85rem;
+}
+.editorCard{padding:0; overflow:hidden;}
+.editorTop{display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid var(--border-soft); background:var(--panel2);}
+.dots{display:flex; gap:6px; margin-right:4px;}
+.dots span{width:9px;height:9px;border-radius:50%; display:inline-block;}
+.dots span:nth-child(1){background:#ff6767;}
+.dots span:nth-child(2){background:#ffc655;}
+.dots span:nth-child(3){background:#63e6a0;}
+.editorTop .fname{font-family:var(--mono); font-size:.78rem; color:var(--muted);}
+.editorTop .spacer{flex:1;}
+button.ctrl{font-family:var(--sans); font-weight:600; font-size:.82rem; border-radius:7px; padding:7px 14px; cursor:pointer; border:1px solid transparent; display:inline-flex; align-items:center; gap:6px;}
+button.run:disabled{opacity:.45; cursor:not-allowed;}
+button.stop:disabled{opacity:.35; cursor:not-allowed;}
+button.ghost{background:transparent; color:var(--muted); border-color:var(--border);}
+button.ghost:hover{color:var(--text); border-color:var(--muted-dim);}
+#status{font-family:var(--mono); font-size:.75rem; color:var(--muted-dim); white-space:nowrap;}
+#status.ok{color:var(--green);}
+pre#consoleOutput .sys{color:var(--muted-dim); font-style:italic;}
+pre#consoleOutput .ok{color:var(--green);}
+#ideasBox ul{margin:0; padding-left:18px; color:var(--muted); font-size:.86rem; line-height:1.65;}
+@keyframes spin{to{transform:rotate(360deg);}}
+#loadOverlay small{color:var(--muted-dim); max-width:320px; text-align:center; line-height:1.5;}
+.hidden{display:none !important;}
