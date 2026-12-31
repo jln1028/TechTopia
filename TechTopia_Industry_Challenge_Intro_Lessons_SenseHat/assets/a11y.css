@@ -1,0 +1,30 @@
+/* TechTopia accessibility baseline (WP 2.4). Loaded with <link href="assets/a11y.css"> AFTER the
+   page's own <style>, so these rules win over the page's "outline:none". */
+
+/* A visible focus ring on everything a keyboard user can reach. */
+button:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible,
+input:focus-visible, textarea:focus-visible, pre:focus-visible, [tabindex]:focus-visible{
+  outline:3px solid var(--blue, #5b9bd9); outline-offset:2px;
+}
+/* The editor sits flush inside its card, so draw the ring inside it. */
+textarea#codeEditor:focus-visible{outline-offset:-3px;}
+.termInputRow input:focus-visible{outline-offset:1px;}
+input[type=range]:focus-visible{outline-offset:4px;}
+
+/* The line that tells keyboard users how to leave the editor. */
+.kbdHint{
+  margin:0; padding:6px 14px; background:var(--panel2, #1a2336); border-top:1px solid var(--border-soft, #1d2941);
+  font-family:var(--mono, monospace); font-size:.74rem; color:var(--muted, #93a6c2);
+}
+.kbdHint kbd{
+  font-family:inherit; font-size:.95em; padding:0 5px; border:1px solid var(--border, #28374e);
+  border-radius:4px; color:var(--text, #eef3fa);
+}
+
+/* Reduced motion: no spinning, no sliding, no fading. */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration:.01ms !important; animation-iteration-count:1 !important;
+    transition-duration:.01ms !important; scroll-behavior:auto !important;
+  }
+}
